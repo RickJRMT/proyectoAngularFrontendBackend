@@ -1,0 +1,47 @@
+<div class="container-usuarios">
+    <h2 class="titulo">Gestión de Usuarios</h2>
+
+    <!-- Formulario -->
+    <form (ngSubmit)="guardarUsuario()" class="formulario-usuario">
+
+        <div class="form-row">
+            <!-- Campo Nombre -->
+            <input type="text" [(ngModel)]="usuario.nombre" name="nombre" placeholder="Nombre" required
+                class="form-input">
+
+            <!-- Campo Email -->
+            <input type="email" [(ngModel)]="usuario.email" name="email" placeholder="Email" required
+                class="form-input">
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="form-buttons">
+            <button type="submit" class="btn btn-aguamarina">{{ editando ? 'Actualizar' : 'Agregar' }}</button>
+            <button type="button" *ngIf="editando" (click)="resetFormulario()"
+                class="btn btn-gris-claro">Cancelar</button>
+        </div>
+    </form>
+
+    <!-- Tabla de usuarios -->
+    <table class="table-usuarios">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let u of usuarios; let i = index">
+                <td>{{ u.id }}</td>
+                <td>{{ u.nombre }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                    <button class="btn btn-aguamarina" (click)="editar(u)">Editar</button>
+                    <button class="btn btn-gris-claro" (click)="eliminar(u.id!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,88 @@
+<div class="container-personas">
+    <h1>Gestión de Personas</h1>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="errorMensaje" class="error-mensaje">
+        {{ errorMensaje }}
+    </div>
+
+    <!-- Formulario para crear/editar personas -->
+    <form (ngSubmit)="guardarPersona()">
+        <div>
+            <input type="text" [(ngModel)]="persona.nombre" name="nombre" placeholder="Nombre" required>
+        </div>
+
+        <div>
+            <input type="text" [(ngModel)]="persona.apellido" name="apellido" placeholder="Apellido" required>
+        </div>
+
+        <div>
+            <select [(ngModel)]="persona.tipo_identificacion" name="tipo_identificacion" required>
+                <option value="" disabled selected>Tipo de Identificación</option>
+                <option value="Cédula de Ciudadania">Cédula de Ciudadania</option>
+                <option value="Tarjeta de Identidad">Tarjeta de Identidad</option>
+                <option value="Cédula de Extranjeria">Cédula de Extranjeria</option>
+            </select>
+        </div>
+
+        <div>
+            <input type="text" [(ngModel)]="persona.nuip" name="nuip" placeholder="Número de Identificación" required>
+        </div>
+
+        <div>
+            <input type="email" [(ngModel)]="persona.email" name="email" placeholder="Email" required>
+        </div>
+
+        <div>
+            <input type="password" [(ngModel)]="persona.clave" name="clave" placeholder="Contraseña" required>
+        </div>
+
+        <div>
+            <input type="number" [(ngModel)]="persona.salario" name="salario" placeholder="Salario" step="0.01" required
+                [max]="maxSalario">
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <label for="activo">Activo: </label>
+            <input type="checkbox" [(ngModel)]="persona.activo" name="activo">
+        </div>
+
+        <div>
+            <label for="imagen">Imagen: </label>
+            <input type="file" (change)="onImagenSeleccionada($event)" accept="image/*">
+            <img *ngIf="imagenPreview" [src]="imagenPreview" style="width: 100px; height: auto; margin-top: 10px;">
+        </div>
+
+        <button type="submit">{{ editando ? 'Actualizar': 'Guardar' }}</button>
+        <button type="button" (click)="resetFormulario()">Cancelar</button>
+    </form>
+
+    <!-- Tabla para mostrar las personas -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of personas">
+                <td>{{ p.id_persona }}</td>
+                <td>{{ p.nombre }}</td>
+                <td>{{ p.apellido }}</td>
+                <td>{{ p.email }}</td>
+                <td>
+                    <img *ngIf="p.imagenUrl" [src]="p.imagenUrl" style="width: 50px; height: auto;">
+                </td>
+                <td>
+                    <button class="btn btn-aguamarina" (click)="editar(p)">Editar</button>
+                    <button class="btn btn-gris-claro" (click)="eliminar(p.id_persona!)">Eliminar</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
